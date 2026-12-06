@@ -145,6 +145,15 @@ stringToAspectRatio(const std::string &aspectRatio) {
   if (lightType == LightType::POINT) {
     return "point";
   }
+  if (lightType == LightType::AREA) {
+    return "area";
+  }
+  if (lightType == LightType::SPOT) {
+    return "spot";
+  }
+  if (lightType == LightType::DIRECTIONAL) {
+    return "directional";
+  }
   if (lightType == LightType::AMBIENT) {
     return "ambient";
   }
