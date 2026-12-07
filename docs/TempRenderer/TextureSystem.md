@@ -6,7 +6,8 @@ Documentação para detalhar a implementação de feature Textura
 
 1. `SceneConfig::loadConfig()` percorre os objetos. Para cada objeto,
    `ObjectConfig::loadConfig()` lê o material e `setObjectProps()` chama
-   `parseTextureFromConfig()` quando encontra `material.texture`.
+   `parseTextureFromConfig()` quando encontra `texture` no objeto ou, em
+   cenas antigas, em `material.texture`.
 2. A função `parseTextureFromConfig()` cria o tipo de textura configurado. No
    caso de `image`, a criação de `ImageTexture` já lê o PPM e armazena seus
    pixels em memória; essa leitura ocorre antes da renderização.
@@ -26,12 +27,12 @@ Documentação para detalhar a implementação de feature Textura
 | [`main.cpp`](../../src/temprenderer/main.cpp#L12-L25) | Ponto de entrada que carrega a configuração do projeto antes de iniciar a aplicação. |
 | [`ProjectConfig.cpp`](../../src/temprenderer/core/config/ProjectConfig.cpp#L7-L26) | Lê o JSON do projeto, determina o diretório-base e inicia a leitura da cena. |
 | [`SceneConfig.cpp`](../../src/temprenderer/core/config/SceneConfig.cpp#L7-L28) | Percorre os objetos da cena e encaminha o diretório-base para cada `ObjectConfig`. |
-| [`ObjectConfig.cpp`](../../src/temprenderer/core/config/ObjectConfig.cpp#L5-L15) e [leitura do material](../../src/temprenderer/core/config/ObjectConfig.cpp#L104-L136) | Constrói a configuração de cada objeto; `setObjectProps()` lê o material e cria a textura configurada. |
+| [`ObjectConfig.cpp`](../../src/temprenderer/core/config/ObjectConfig.cpp#L5-L15) e [leitura do material](../../src/temprenderer/core/config/ObjectConfig.cpp) | Constrói a configuração de cada objeto; `setObjectProps()` lê o material e cria a textura configurada. |
 | [`utils.hpp`](../../include/temprenderer/core/config/utils.hpp#L47-L124) | Implementa `parseTextureFromConfig()`: valida o tipo, aplica padrões, resolve caminhos relativos e instancia a textura. |
 | [`ImageTexture.hpp`](../../include/temprenderer/core/math/ImageTexture.hpp#L10-L36) e [`ImageTexture.cpp`](../../src/temprenderer/core/math/ImageTexture.cpp#L13-L155) | Implementam leitura de PPM, armazenamento dos pixels e amostragem/interpolação da imagem. |
-| [`Materials.hpp`](../../include/temprenderer/core/math/Materials.hpp#L52-L98) | Define `TextureContext`, a interface `Texture` e os valores padrão de amostragem de cor, rugosidade e normal. |
-| [`Materials.hpp`](../../include/temprenderer/core/math/Materials.hpp#L172-L205) | Define `Material` e encaminha as consultas para sua textura, quando há uma. |
-| [`Materials.cpp`](../../src/temprenderer/core/math/Materials.cpp#L83-L255) | Implementa os padrões procedurais de madeira e metal, incluindo variações de rugosidade e normal do metal. |
+| [`Textures.hpp`](../../include/temprenderer/core/math/Textures.hpp) | Define `TextureContext`, a interface `Texture` e os valores padrão de amostragem de cor, rugosidade e normal. |
+| [`Materials.hpp`](../../include/temprenderer/core/math/Materials.hpp) | Define `Material` e encaminha as consultas para sua textura, quando há uma. |
+| [`Textures.cpp`](../../src/temprenderer/core/math/Textures.cpp) | Implementa os padrões procedurais de madeira e metal, incluindo variações de rugosidade e normal do metal. |
 | [`Sphere.cpp`](../../src/temprenderer/renderer/Sphere.cpp#L14-L50), [`Plane.cpp`](../../src/temprenderer/renderer/Plane.cpp#L7-L37), [`Cylinder.cpp`](../../src/temprenderer/renderer/Cylinder.cpp#L120-L154) e [`Cone.cpp`](../../src/temprenderer/renderer/Cone.cpp#L100-L128) | Calculam interseções e preenchem o `TextureContext`; cada forma define seu próprio mapeamento UV. |
 | [`SceneComposer.cpp`](../../src/temprenderer/scene/SceneComposer.cpp#L13-L60) | Cria as primitivas da cena e passa a cada uma o material configurado. |
 | [`SamplerIntegrator.hpp`](../../include/temprenderer/renderer/SamplerIntegrator.hpp#L23-L30) e [`PhongIntegrator.cpp`](../../src/temprenderer/renderer/PhongIntegrator.cpp#L8-L37) | Percorrem os pixels e consultam a textura no ponto atingido para calcular a cor iluminada. |
@@ -39,7 +40,7 @@ Documentação para detalhar a implementação de feature Textura
 
 ## Tipos de textura disponíveis
 
-O campo `type` de `material.texture` escolhe uma das implementações:
+O campo `type` de `texture` escolhe uma implementação no objeto.
 
 - **`solid`**: devolve sempre a cor configurada em `color`.
 - **`image`**: lê uma imagem PPM P3 (texto) ou P6 (binário). `path` é obrigatório;
@@ -47,27 +48,25 @@ O campo `type` de `material.texture` escolhe uma das implementações:
   positivo, finito e vale `1.0` por padrão. O valor maior que 1 repete mais a
   imagem nas direções UV que permitem repetição.
 - **`metal`**: gera manchas, riscos e cavidades proceduralmente. Também pode
-  variar a rugosidade e perturbar a normal para simular relevo. Se o material
-  não definir `metallic`, esse tipo de textura faz o parser usar `1.0`.
+  variar a rugosidade e perturbar a normal para simular relevo. A resposta
+  metálica é definida pelo [material](MaterialSystem.md).
 - **`wood`**: gera tábuas, juntas, veios e nós usando a posição global x/z; por
   isso, seu padrão não é baseado nas UV da superfície.
 
 Parâmetros e valores padrão são definidos em
 [`parseTextureFromConfig()`](../../include/temprenderer/core/config/utils.hpp#L57-L124).
 Um tipo explícito que não seja reconhecido gera erro. Se `texture` estiver
-ausente do material, não há textura e `Material::sampleColor()` usa `kd`; se o
+ausente do objeto e do material legado, não há textura e `Material::sampleColor()` usa `kd`; se o
 campo existir, mas não for uma tabela ou não tiver `type`, o parser cria uma
 textura sólida branca.
 
 ### Exemplo de configuração
 
 ```json
-"material": {
-  "texture": {
-    "type": "image",
-    "path": "assets/texture_demo.ppm",
-    "scale": 1.0
-  }
+"texture": {
+  "type": "image",
+  "path": "assets/texture_demo.ppm",
+  "scale": 1.0
 }
 ```
 

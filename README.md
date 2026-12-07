@@ -107,7 +107,7 @@ Para ver a imagem de demonstração aplicada a uma esfera, um cilindro e um cone
 make run PROJECT=image_texture_demo.json
 ```
 
-O arquivo [image_texture_demo.json](image_texture_demo.json) reutiliza `assets/texture_demo.ppm` nos três objetos. As coordenadas UV são projetadas para esferas, planos, laterais e tampas de cilindros e cones. O exemplo ativo padrão, `tarefa03.json`, usa uma textura procedural de aço galvanizado desgastado na esfera e mantém a textura de madeira no piso. A textura `metal` oferece controles `mottling`, `scratch_density`, `pit_strength`, `roughness_variation` e `bump_strength`; a rugosidade base é definida no material. Luzes retangulares usam `type: "area"` e aceitam `width` e `height` para highlights mais largos e sombras suaves.
+O arquivo [image_texture_demo.json](image_texture_demo.json) reutiliza `assets/texture_demo.ppm` nos três objetos. As coordenadas UV são projetadas para esferas, planos, laterais e tampas de cilindros e cones. A cena padrão, `tarefa03.json`, demonstra quatro materiais: aço galvanizado procedural na esfera, cerâmica azul esmaltada no cone, borracha vermelha fosca no cilindro e madeira procedural no piso. Os quatro materiais são definidos em C++ e selecionados por `material.type`. A textura é configurada separadamente em `texture`. Consulte o [sistema de materiais](docs/TempRenderer/MaterialSystem.md). A textura `metal` oferece controles `mottling`, `scratch_density`, `pit_strength`, `roughness_variation` e `bump_strength`; a rugosidade base é definida no material. Luzes retangulares usam `type: "area"` e aceitam `width` e `height` para highlights mais largos e sombras suaves.
 
 Para comparar uma textura de imagem, metal e madeira na mesma renderização, execute:
 

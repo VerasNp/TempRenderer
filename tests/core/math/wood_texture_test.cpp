@@ -1,4 +1,4 @@
-#include "temprenderer/core/math/Materials.hpp"
+#include "temprenderer/core/math/Textures.hpp"
 
 #include <doctest/doctest.h>
 

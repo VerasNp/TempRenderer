@@ -1,6 +1,6 @@
 #pragma once
 
-#include "Materials.hpp"
+#include "Textures.hpp"
 
 #include <filesystem>
 #include <istream>

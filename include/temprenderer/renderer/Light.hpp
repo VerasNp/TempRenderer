@@ -1,6 +1,6 @@
 #pragma once
 #include "core/config/SceneConfig.hpp"
-#include "core/math/Materials.hpp"
+#include "core/math/Color.hpp"
 #include "kwp/Point3.hpp"
 
 namespace temprenderer::renderer {

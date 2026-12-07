@@ -138,6 +138,45 @@ TEST_SUITE("Utils") {
     CHECK(light.height == doctest::Approx(3.0F));
   }
 
+  TEST_CASE("named materials work independently of textures") {
+    using temprenderer::core::config::ObjectConfig;
+    using temprenderer::core::parsers::ConfigValue;
+    ConfigValue::Table objectTable{
+        {"type", ConfigValue(std::string{"sphere"})},
+        {"material", ConfigValue(ConfigValue::Table{
+                         {"type", ConfigValue(std::string{"ceramic"})}})}};
+
+    const auto ceramic = ObjectConfig::loadConfig(ConfigValue(objectTable));
+    CHECK_FALSE(ceramic.material.texture);
+    REQUIRE(ceramic.material.glaze);
+    CHECK(ceramic.material.glaze->roughness == doctest::Approx(0.24F));
+    CHECK(ceramic.material.glaze->transmission(0.2F) <
+          ceramic.material.glaze->transmission(1.0F));
+
+    objectTable["material"] = ConfigValue(
+        ConfigValue::Table{{"type", ConfigValue(std::string{"rubber"})}});
+    const auto rubber = ObjectConfig::loadConfig(ConfigValue(objectTable));
+    CHECK_FALSE(rubber.material.texture);
+    CHECK_FALSE(rubber.material.glaze);
+    REQUIRE(rubber.material.ks);
+    CHECK(rubber.material.ks->b < 0.05F);
+
+    const ConfigValue metalTexture(
+        ConfigValue::Table{{"type", ConfigValue(std::string{"metal"})}});
+    objectTable["texture"] = metalTexture;
+    const auto texturedRubber =
+        ObjectConfig::loadConfig(ConfigValue(objectTable));
+    CHECK(texturedRubber.material.texture);
+    CHECK(texturedRubber.material.metallic == 0.0F);
+
+    objectTable.erase("texture");
+    objectTable["material"] =
+        ConfigValue(ConfigValue::Table{{"texture", metalTexture}});
+    const auto legacyMetal = ObjectConfig::loadConfig(ConfigValue(objectTable));
+    CHECK(legacyMetal.material.texture);
+    CHECK(legacyMetal.material.metallic == 1.0F);
+  }
+
   TEST_CASE("should parse metallic and roughness material parameters") {
     using temprenderer::core::parsers::ConfigValue;
     ConfigValue::Table materialTable;

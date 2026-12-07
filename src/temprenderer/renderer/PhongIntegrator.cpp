@@ -28,7 +28,9 @@ core::math::Color PhongIntegrator::li(const core::math::Ray &ray,
     const core::math::ColorF ambientTerm =
         baseColor * ambientLightColor * metallic +
         ambientLightColor * ambientCoefficient * (1.0F - metallic);
-    kwp::Vec3 v = (ray.getOrigin() - isect.point).normalize();
+    const kwp::Vec3 v = (ray.getOrigin() - isect.point).normalize();
+    const float nDotV = std::max(kwp::dot(normal, v), 0.0F);
+    const auto &glaze = isect.material.glaze;
     const kwp::Scalar alpha = isect.material.alpha.value_or(32.0F);
     const core::math::ColorF specularTerm =
         isect.material.ks.value_or(core::math::ColorF{0.0F, 0.0F, 0.0F});
@@ -80,30 +82,34 @@ core::math::Color PhongIntegrator::li(const core::math::Ray &ray,
         const core::math::ColorF incident =
             light->getColor() *
             (light->getIntensity() / static_cast<float>(sampleCount));
-        if (metallic > 0.0F) {
-          const kwp::Scalar nDotV = std::max(kwp::dot(normal, v), 0.0F);
-          if (nDotV <= 0.0F) {
-            continue;
+        if (nDotV > 0.0F && (metallic > 0.0F || glaze)) {
+          const kwp::Vec3 halfVector = (direction + v).normalize();
+          const float nDotH = std::max(kwp::dot(normal, halfVector), 0.0F);
+          const float vDotH = std::max(kwp::dot(v, halfVector), 0.0F);
+          using core::math::evaluateMicrofacetSpecular;
+          if (metallic > 0.0F) {
+            const auto specular = evaluateMicrofacetSpecular(
+                baseColor, nDotL, nDotV, nDotH, vDotH, roughness);
+            accumulated += incident * specular * (nDotL * metallic);
           }
-          kwp::Vec3 halfVector = direction + v;
-          if (halfVector.length() <= kwp::epsilon) {
-            continue;
+          if (glaze && metallic < 1.0F) {
+            constexpr float f0 = core::math::Glaze::normalReflectance;
+            const auto specular = evaluateMicrofacetSpecular(
+                {f0, f0, f0}, nDotL, nDotV, nDotH, vDotH, glaze->roughness);
+            accumulated += incident * specular * (nDotL * (1.0F - metallic));
           }
-          halfVector = halfVector.normalize();
-          const auto specular = core::math::evaluateMetalSpecular(
-              baseColor, nDotL, nDotV,
-              std::max(kwp::dot(normal, halfVector), 0.0F),
-              std::max(kwp::dot(v, halfVector), 0.0F), roughness);
-          accumulated += incident * specular * (nDotL * metallic);
         }
         if (metallic < 1.0F) {
           const kwp::Vec3 reflection =
               2.0F * kwp::dot(direction, normal) * normal - direction;
           const float highlight =
               std::pow(std::max(kwp::dot(v, reflection), 0.0F), alpha);
+          const float transmission =
+              glaze ? glaze->transmission(nDotL) * glaze->transmission(nDotV)
+                    : 1.0F;
           accumulated += incident * nDotL *
                          (baseColor + specularTerm * highlight) *
-                         (1.0F - metallic);
+                         ((1.0F - metallic) * transmission);
         }
       }
       result += accumulated;
