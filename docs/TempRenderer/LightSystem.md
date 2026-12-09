@@ -94,8 +94,9 @@ limite de distância.
 
 ## Exemplo no projeto
 
-A partir da raiz do repositório, compile com `make build`, execute
-`./build/debug/temprenderer --project teste-luzes.json` e clique em **Render**.
+A partir da raiz do repositório, execute `make run` e clique em **Render**.
+Para escolher a cena explicitamente, use `make run PROJECT=teste-luzes.json`.
+A forma `make run project=test-luzes` também abre a demonstração.
 A cena [`teste-luzes.json`](../../teste-luzes.json) já inclui as duas fontes. Para comparar as
 fontes, deixe uma entrada por vez e reinicie o programa após editar o JSON.
 Observe a transição na borda do spot e a direção das sombras no piso com a luz
