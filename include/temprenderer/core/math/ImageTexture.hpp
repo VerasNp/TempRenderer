@@ -3,8 +3,6 @@
 #include "Textures.hpp"
 
 #include <filesystem>
-#include <istream>
-#include <string>
 #include <vector>
 
 namespace temprenderer::core::math {
@@ -23,7 +21,6 @@ struct ImageTexture final : Texture {
 private:
   void load(const std::filesystem::path &path);
 
-  [[nodiscard]] static std::string readToken(std::istream &input);
   [[nodiscard]] int mapX(int x, bool repeat) const noexcept;
   [[nodiscard]] int mapY(int y, bool repeat) const noexcept;
   [[nodiscard]] ColorF pixel(int x, int y) const noexcept;

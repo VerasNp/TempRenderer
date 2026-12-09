@@ -1,14 +1,47 @@
 #include "temprenderer/core/math/ImageTexture.hpp"
 
 #include <algorithm>
-#include <cctype>
 #include <cmath>
+#include <csetjmp>
 #include <cstdint>
-#include <fstream>
+#include <cstdio>
+#include <memory>
 #include <stdexcept>
 #include <string>
 
+#include <jpeglib.h>
+
 namespace temprenderer::core::math {
+namespace {
+
+constexpr std::uint64_t maxImagePixels = 100000000;
+
+struct JpegError {
+  jpeg_error_mgr manager{};
+  std::jmp_buf recovery;
+  char message[JMSG_LENGTH_MAX]{};
+};
+
+struct JpegDecoder {
+  jpeg_decompress_struct info{};
+  JpegError error;
+
+  ~JpegDecoder() { jpeg_destroy_decompress(&info); }
+};
+
+void failJpeg(j_common_ptr info) {
+  auto &error = *reinterpret_cast<JpegError *>(info->err);
+  info->err->format_message(info, error.message);
+  std::longjmp(error.recovery, 1);
+}
+
+void checkJpegMessage(j_common_ptr info, int level) {
+  if (level < 0) {
+    failJpeg(info);
+  }
+}
+
+} // namespace
 
 ImageTexture::ImageTexture(const std::filesystem::path &path, float scale,
                            ImageProjection projection)
@@ -48,85 +81,52 @@ ColorF ImageTexture::sample(const TextureContext &context) const noexcept {
   return mix(top, bottom, ty);
 }
 
-std::string ImageTexture::readToken(std::istream &input) {
-  std::string token;
-  while (input >> token) {
-    if (!token.empty() && token.front() == '#') {
-      std::string remainder;
-      std::getline(input, remainder);
-      continue;
-    }
-    return token;
-  }
-  throw std::runtime_error("Unexpected end of PPM image");
-}
-
 void ImageTexture::load(const std::filesystem::path &path) {
-  std::ifstream input(path, std::ios::binary);
+  const std::string filename = path.string();
+  const std::unique_ptr<std::FILE, decltype(&std::fclose)> input(
+      std::fopen(filename.c_str(), "rb"), &std::fclose);
   if (!input) {
-    throw std::runtime_error("Unable to open image texture: " + path.string());
-  }
-  const std::string magic = readToken(input);
-  if (magic != "P3" && magic != "P6") {
-    throw std::runtime_error("Unsupported image format for texture: " +
-                             path.string());
-  }
-  const int width = std::stoi(readToken(input));
-  const int height = std::stoi(readToken(input));
-  const int maxValue = std::stoi(readToken(input));
-  if (width <= 0 || height <= 0 || maxValue <= 0 || maxValue > 65535 ||
-      static_cast<std::uint64_t>(width) * static_cast<std::uint64_t>(height) >
-          100000000ULL) {
-    throw std::runtime_error("Invalid PPM dimensions or channel range: " +
-                             path.string());
-  }
-  width_ = width;
-  height_ = height;
-  pixels_.reserve(static_cast<std::size_t>(width_) *
-                  static_cast<std::size_t>(height_));
-  if (magic == "P3") {
-    for (int i = 0; i < width_ * height_; ++i) {
-      const float r = static_cast<float>(std::stoi(readToken(input))) /
-                      static_cast<float>(maxValue);
-      const float g = static_cast<float>(std::stoi(readToken(input))) /
-                      static_cast<float>(maxValue);
-      const float b = static_cast<float>(std::stoi(readToken(input))) /
-                      static_cast<float>(maxValue);
-      pixels_.push_back({r, g, b});
-    }
-    return;
+    throw std::runtime_error("Unable to open image texture: " + filename);
   }
 
-  char separator = '\0';
-  input.get(separator);
-  if (separator == '\r' && input.peek() == '\n') {
-    input.get(separator);
+  // Keep mutable decoder state on the heap across libjpeg's error jump.
+  const auto decoder = std::make_unique<JpegDecoder>();
+  auto &info = decoder->info;
+  auto &error = decoder->error;
+  info.err = jpeg_std_error(&error.manager);
+  error.manager.error_exit = failJpeg;
+  error.manager.emit_message = checkJpegMessage;
+  if (setjmp(error.recovery)) {
+    throw std::runtime_error("Invalid JPEG texture '" + filename +
+                             "': " + error.message);
   }
-  if (!std::isspace(static_cast<unsigned char>(separator))) {
-    throw std::runtime_error("Invalid PPM binary header: " + path.string());
+
+  jpeg_create_decompress(&info);
+  jpeg_stdio_src(&info, input.get());
+  jpeg_read_header(&info, TRUE);
+  if (info.image_width == 0 || info.image_height == 0 ||
+      static_cast<std::uint64_t>(info.image_width) * info.image_height >
+          maxImagePixels) {
+    throw std::runtime_error("Invalid JPEG dimensions: " + filename);
   }
-  const auto readChannel = [&input, maxValue]() -> int {
-    if (maxValue < 256) {
-      return input.get();
+
+  info.out_color_space = JCS_RGB;
+  jpeg_start_decompress(&info);
+  width_ = static_cast<int>(info.output_width);
+  height_ = static_cast<int>(info.output_height);
+  pixels_.reserve(static_cast<std::size_t>(width_) * height_);
+  auto row = info.mem->alloc_sarray(reinterpret_cast<j_common_ptr>(&info),
+                                    JPOOL_IMAGE, info.output_width * 3, 1);
+  constexpr float channelScale = 1.0F / MAXJSAMPLE;
+  while (info.output_scanline < info.output_height) {
+    jpeg_read_scanlines(&info, row, 1);
+    for (int x = 0; x < width_; ++x) {
+      const auto *rgb = row[0] + x * 3;
+      pixels_.push_back({rgb[0] * channelScale, rgb[1] * channelScale,
+                         rgb[2] * channelScale});
     }
-    const int high = input.get();
-    const int low = input.get();
-    if (high < 0 || low < 0) {
-      return -1;
-    }
-    return (high << 8) | low;
-  };
-  for (int i = 0; i < width_ * height_; ++i) {
-    const int r = readChannel();
-    const int g = readChannel();
-    const int b = readChannel();
-    if (r < 0 || g < 0 || b < 0) {
-      throw std::runtime_error("Truncated PPM image: " + path.string());
-    }
-    pixels_.push_back({static_cast<float>(r) / static_cast<float>(maxValue),
-                       static_cast<float>(g) / static_cast<float>(maxValue),
-                       static_cast<float>(b) / static_cast<float>(maxValue)});
   }
+  jpeg_finish_decompress(&info);
 }
 
 int ImageTexture::mapX(int x, bool repeat) const noexcept {

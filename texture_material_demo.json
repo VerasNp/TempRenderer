@@ -82,7 +82,7 @@
           "alpha": 18.0,
           "texture": {
             "type": "image",
-            "path": "assets/texture_demo.ppm",
+            "path": "assets/texture_demo.jpg",
             "scale": 1.0
           }
         }
@@ -139,7 +139,7 @@
           "roughness": 0.52,
           "texture": {
             "type": "image",
-            "path": "assets/MetalPlates001.ppm",
+            "path": "assets/MetalPlates001.jpg",
             "scale": 1.0,
             "projection": "sphere_preview"
           }
