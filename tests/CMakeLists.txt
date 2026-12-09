@@ -13,6 +13,7 @@ add_executable(
         temprenderer_tests
         test_main.cpp
         "${CMAKE_CURRENT_SOURCE_DIR}/core/config/utils_test.cpp"
+        "${CMAKE_CURRENT_SOURCE_DIR}/renderer/light_render_test.cpp"
 #        "${CMAKE_CURRENT_SOURCE_DIR}/core/config/render_config_test.cpp"
 #        "${CMAKE_CURRENT_SOURCE_DIR}/renderer/camera_test.cpp"
 )

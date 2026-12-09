@@ -1,6 +1,8 @@
 PRESET_DEBUG       := debug
 BUILD_DIR_DEBUG    := build/$(PRESET_DEBUG)
 TARGET             := build/$(PRESET_DEBUG)/temprenderer
+PROJECT            ?= $(or $(project),teste-luzes.json)
+RUN_PROJECT        := $(if $(filter test-luzes teste-luzes,$(PROJECT)),teste-luzes.json,$(PROJECT))
 
 RUN_ARGS := $(wordlist 2,$(words $(MAKECMDGOALS)),$(MAKECMDGOALS))
 $(eval $(RUN_ARGS):;@:)
@@ -23,7 +25,7 @@ help:
 	@echo "  make tidy             - Roda clang-tidy em todo o codigo"
 	@echo "  make compdb           - Recria o link compile_commands.json na raiz (para clangd)"
 	@echo "  make clean            - Remove todos os diretorios de build"
-	@echo "  make run              - Executa programa"
+	@echo "  make run [PROJECT=arquivo.json] - Executa a cena de luzes ou o projeto indicado"
 	@echo "  make docs             - Gera e abre documentação da aplicação"
 
 # -----------------------------------------------------------------------------
@@ -67,7 +69,7 @@ compdb: configure
 # Executa aplicação
 # -----------------------------------------------------------------------------
 run: build
-	 ./$(TARGET) $(RUN_ARGS)
+	 ./$(TARGET) --project "$(RUN_PROJECT)" $(RUN_ARGS)
 
 # -----------------------------------------------------------------------------
 # Documentação
