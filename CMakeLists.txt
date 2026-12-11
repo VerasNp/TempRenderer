@@ -42,6 +42,9 @@ set(temprenderer_core_source_files
         "${temprenderer_core_source_dir}/temprenderer/core/config/SceneConfig.cpp"
         "${temprenderer_core_source_dir}/temprenderer/core/config/WindowConfig.cpp"
         "${temprenderer_core_source_dir}/temprenderer/core/config/WorldConfig.cpp"
+        "${temprenderer_core_source_dir}/temprenderer/core/math/ImageTexture.cpp"
+        "${temprenderer_core_source_dir}/temprenderer/core/math/Materials.cpp"
+        "${temprenderer_core_source_dir}/temprenderer/core/math/Textures.cpp"
         "${temprenderer_core_source_dir}/temprenderer/pd/editor/EditorManager.cpp"
         "${temprenderer_core_source_dir}/temprenderer/platform/graphics/WindowManager.cpp"
         "${temprenderer_core_source_dir}/temprenderer/renderer/Camera.cpp"
@@ -66,6 +69,8 @@ target_include_directories(temprenderer_core
         ${temprenderer_core_include_dir}
 )
 
+find_package(JPEG REQUIRED)
+
 target_link_libraries(temprenderer_core
         PUBLIC
         kwp::kwp
@@ -74,6 +79,7 @@ target_link_libraries(temprenderer_core
         glad
         glfw
         nlohmann.json
+        PRIVATE JPEG::JPEG
 )
 
 add_executable(${PROJECT_NAME} "src/temprenderer/main.cpp")
@@ -92,6 +98,10 @@ add_custom_command(TARGET ${PROJECT_NAME} POST_BUILD
         COMMAND ${CMAKE_COMMAND} -E copy_directory
         ${CMAKE_SOURCE_DIR}/shaders
         $<TARGET_FILE_DIR:${PROJECT_NAME}>/shaders
+
+        COMMAND ${CMAKE_COMMAND} -E copy_directory
+        ${CMAKE_SOURCE_DIR}/assets
+        $<TARGET_FILE_DIR:${PROJECT_NAME}>/assets
 )
 
 if (temprenderer_BUILD_TESTS)
