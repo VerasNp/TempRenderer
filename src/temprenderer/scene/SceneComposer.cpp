@@ -44,11 +44,22 @@ Scene SceneComposer::compose(const core::config::SceneConfig &sceneConfig,
   LC_LOG_VERBOSE(core::logging::LogLevel::INFO, "Scene being composed");
   Scene scene;
   scene.setBackgroundColor(sceneConfig.world.background.color);
+  renderer::ProjectionType projection =
+      renderer::ProjectionType::PERSPECTIVE;
+  if (sceneConfig.camera.projection ==
+      core::config::CameraProjection::ORTHOGRAPHIC) {
+    projection = renderer::ProjectionType::ORTHOGRAPHIC;
+  } else if (sceneConfig.camera.projection ==
+             core::config::CameraProjection::OBLIQUE) {
+    projection = renderer::ProjectionType::OBLIQUE;
+  }
   scene.addCamera(std::make_shared<renderer::Camera>(
       sceneConfig.camera.name, sceneConfig.camera.eye,
       sceneConfig.camera.focalLength, renderConfig.resolutionWidth,
       renderConfig.resolutionHeight, renderConfig.viewportWidth,
-      renderConfig.viewportHeight));
+      renderConfig.viewportHeight, projection, sceneConfig.camera.lookAt,
+      sceneConfig.camera.up, sceneConfig.camera.obliqueHorizontal,
+      sceneConfig.camera.obliqueVertical));
   for (const auto &lightConfig : sceneConfig.lights) {
     scene.addLight(std::make_shared<renderer::Light>(
         lightConfig.name, lightConfig.type, lightConfig.position,

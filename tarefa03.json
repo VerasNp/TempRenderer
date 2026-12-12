@@ -130,6 +130,17 @@
           "turbulence": 0.8
         }
       }
-    ]
+    ],
+    "projection": {
+      "type": "perspective",
+      "fov": 60,
+      "near": 0.1,
+      "far": 1000
+    },
+    "orientation": {
+      "azimuth": 30,
+      "elevation": 30,
+      "roll": 0
+    }
   }
 }

@@ -55,3 +55,15 @@ material = { props = { ka = { r = 40, g = 0, b = 0 }, kd = { r = 200, g = 20, b 
 type = "sphere"
 props = { center = { x = 50.0, y = -70.0, z = -90.0 }, radius = 20.0 }
 material = { props = { ka = { r = 0, g = 15, b = 40 }, kd = { r = 30, g = 90, b = 200 }, ks = { r = 255, g = 255, b = 255 }, alpha = 32 } }
+
+# Projection and orientation config
+[projection]
+type = "perspective"
+fov = 45.0
+near = 0.1
+far = 1000.0
+
+[orientation]
+azimuth = 30.0
+elevation = 30.0
+distance = 100.0

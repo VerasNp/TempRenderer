@@ -14,8 +14,7 @@ add_executable(
         test_main.cpp
         "${CMAKE_CURRENT_SOURCE_DIR}/core/config/utils_test.cpp"
         "${CMAKE_CURRENT_SOURCE_DIR}/core/math/wood_texture_test.cpp"
-#        "${CMAKE_CURRENT_SOURCE_DIR}/core/config/render_config_test.cpp"
-#        "${CMAKE_CURRENT_SOURCE_DIR}/renderer/camera_test.cpp"
+        "${CMAKE_CURRENT_SOURCE_DIR}/renderer/camera_test.cpp"
 )
 
 target_link_libraries(
