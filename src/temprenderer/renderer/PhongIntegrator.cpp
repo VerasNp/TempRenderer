@@ -17,6 +17,7 @@ core::math::Color PhongIntegrator::li(const core::math::Ray &ray,
       if (light->getLightType() == core::config::LightType::AMBIENT) {
         ambientLightColor += light->getColor() * light->getIntensity();
       }
+      result += accumulated;
     }
     const core::math::ColorF ambientCoefficient =
         isect.material.ka.value_or(core::math::ColorF{0.0F, 0.0F, 0.0F});
