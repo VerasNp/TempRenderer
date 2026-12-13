@@ -25,6 +25,20 @@ namespace temprenderer::core::config {
     lightConfig.height = std::max(heightConfig->asFloat(), 0.0F);
   }
   LC_LOG_VERBOSE(logging::LogLevel::INFO, "Light config loaded successfully");
+  if (lightConfig.type == LightType::SPOT ||
+      lightConfig.type == LightType::DIRECTIONAL) {
+    if (const auto direction = parsedLightConfig.get("direction")) {
+      lightConfig.direction = parseVector3DDataFromConfig(*direction);
+    }
+  }
+  if (lightConfig.type == LightType::SPOT) {
+    if (const auto outerAngle = parsedLightConfig.get("outer_angle")) {
+      lightConfig.outerAngle = outerAngle->asFloat(lightConfig.outerAngle);
+    }
+    if (const auto innerAngle = parsedLightConfig.get("inner_angle")) {
+      lightConfig.innerAngle = innerAngle->asFloat(lightConfig.innerAngle);
+    }
+  }
   return lightConfig;
 }
 
@@ -35,6 +49,12 @@ LightConfig::stringToLightType(const std::string &lightType) noexcept {
   }
   if (lightType == "area") {
     return LightType::AREA;
+  }
+  if (lightType == "spot") {
+    return LightType::SPOT;
+  }
+  if (lightType == "directional") {
+    return LightType::DIRECTIONAL;
   }
   if (lightType == "ambient") {
     return LightType::AMBIENT;

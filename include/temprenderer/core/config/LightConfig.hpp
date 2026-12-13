@@ -7,7 +7,7 @@ namespace temprenderer::core::config {
 /**
  * Possible types of light
  */
-enum class LightType { POINT, AREA, AMBIENT, UNKNOWN };
+enum class LightType { POINT, AREA, AMBIENT, SPOT, DIRECTIONAL, UNKNOWN };
 
 /**
  * @brief Light configs
@@ -20,6 +20,9 @@ struct LightConfig {
   float intensity = 10.0F;
   float width = 0.0F;
   float height = 0.0F;
+  kwp::Vec3 direction{0.0F, 0.0F, -1.0F};
+  float innerAngle = 20.0F;
+  float outerAngle = 30.0F;
 
   [[nodiscard]] static LightConfig
   loadConfig(const parsers::ConfigValue &lightConfig) noexcept;

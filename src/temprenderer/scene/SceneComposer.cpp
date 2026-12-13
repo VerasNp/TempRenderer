@@ -53,7 +53,8 @@ Scene SceneComposer::compose(const core::config::SceneConfig &sceneConfig,
     scene.addLight(std::make_shared<renderer::Light>(
         lightConfig.name, lightConfig.type, lightConfig.position,
         lightConfig.color, lightConfig.intensity, lightConfig.width,
-        lightConfig.height));
+        lightConfig.height, lightConfig.direction, lightConfig.innerAngle,
+        lightConfig.outerAngle));
   }
   for (auto objectConfig : sceneConfig.objects) {
     scene.addObject(buildObject(objectConfig));
