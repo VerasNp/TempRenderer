@@ -60,6 +60,7 @@ struct ObjectConfig {
   ObjectProps props;
   math::Material material;
 
+  std::string name;
   [[nodiscard]] static ObjectConfig
   loadConfig(const parsers::ConfigValue &config) noexcept;
 

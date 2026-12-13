@@ -7,6 +7,9 @@ namespace temprenderer::core::config {
 ObjectConfig::loadConfig(const parsers::ConfigValue &config) noexcept {
   LC_LOG_VERBOSE(logging::LogLevel::INFO, "Loading objects config");
   ObjectConfig object;
+  if (const auto *name = config.get("name")) {
+    object.name = name->asString();
+  }
   object.type = stringToObjectType(config.get("type")->asString());
   object.props = createDefaultObjectProps(object.type);
   setObjectProps(object, config);
