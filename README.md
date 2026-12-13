@@ -87,6 +87,42 @@ Toda a documentação do projeto está disponível via Doxygen.
 
 O projeto conta com uma executável, use o executável da última release.
 
+### Texturas de imagem
+
+Objetos podem usar imagens JPEG (`.jpg` ou `.jpeg`).
+A compilação usa os cabeçalhos e a biblioteca libjpeg (pacote `libjpeg-dev`
+no Debian e Ubuntu). O caminho relativo da imagem é resolvido a partir da pasta do arquivo JSON do projeto. `scale` ajusta as coordenadas antes da amostragem.
+
+Para usar materiais baixados de bibliotecas de texturas, extraia o mapa
+`Color`, `BaseColor` ou `Albedo` em JPEG e aponte `texture.path` para ele.
+Prefira imagens sem emenda para superfícies que repetem o padrão. Os mapas
+de normal e rugosidade desses pacotes exigem suporte específico e a
+textura de imagem atual usa apenas a cor.
+
+Para uma textura tileable, omita `projection`. Imagens que mostram uma esfera renderizada sobre um fundo podem usar `"projection": "sphere_preview"`; isso projeta apenas a área circular da esfera, sem espalhar o fundo preto pela superfície.
+
+```json
+"texture": {
+	"type": "image",
+	"path": "assets/minha_textura.jpg",
+	"scale": 1.0
+}
+```
+
+As coordenadas UV são projetadas para esferas, planos, laterais e tampas de
+cilindros e cones. A cena padrão `tarefa03.json` aplica um JPEG de madeira à
+esfera e uma textura procedural de madeira ao piso. Os materiais são definidos
+em C++ e selecionados por `material.type`. Consulte o
+[sistema de materiais](docs/TempRenderer/MaterialSystem.md).
+
+Para comparar uma textura de imagem, metal e madeira na mesma renderização, execute:
+
+```bash
+make run PROJECT=texture_material_demo.json
+```
+
+O arquivo [texture_material_demo.json](texture_material_demo.json) aplica uma textura JPEG sem emendas à esfera da esquerda, metal galvanizado procedural ao cilindro, a imagem de uma esfera renderizada à esfera da direita com `sphere_preview` e madeira procedural ao piso.
+
 ## Testes
 
 ```bash

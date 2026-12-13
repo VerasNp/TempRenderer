@@ -1,5 +1,5 @@
 #pragma once
-#include "core/math/Materials.hpp"
+#include "core/math/Color.hpp"
 #include "core/parsers/ParserPort.hpp"
 
 namespace temprenderer::core::config {
