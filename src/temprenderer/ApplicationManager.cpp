@@ -1,5 +1,6 @@
 #include "temprenderer/ApplicationManager.hpp"
 
+#include "core/config/utils.hpp"
 #include "renderer/PhongIntegrator.hpp"
 #include "scene/SceneComposer.hpp"
 #include "temprenderer/core/debug/ApplicationDebug.hpp"
@@ -32,6 +33,19 @@ void ApplicationManager::startUp() {
   this->renderManager_.startUp();
   this->scene_ = scene::SceneComposer::compose(this->projectConfig_.scene,
                                                this->applicationConfig_.render);
+
+  this->editorManager_.renderResult().setOnPick(
+      [this](unsigned int col, unsigned int row) -> std::string {
+        const auto ray = scene_.getCamera()->generateRay(col, row);
+        const auto *object = scene_.pick(ray);
+        if (!object) {
+          return {};
+        }
+        const auto name =
+            object->name.empty() ? "Objeto sem nome" : object->name;
+        return name + " (" + core::config::objectTypeToString(object->type) +
+               ")";
+      });
 
   this->editorManager_.mainLayout().setOnRenderRequested([this]() {
     this->renderScene();

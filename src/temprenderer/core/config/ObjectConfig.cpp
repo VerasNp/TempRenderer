@@ -34,6 +34,9 @@ ObjectConfig::loadConfig(const parsers::ConfigValue &config,
                          const std::filesystem::path &baseDirectory) {
   LC_LOG_VERBOSE(logging::LogLevel::INFO, "Loading objects config");
   ObjectConfig object;
+  if (const auto *name = config.get("name")) {
+    object.name = name->asString();
+  }
   object.type = stringToObjectType(config.get("type")->asString());
   object.props = createDefaultObjectProps(object.type);
   setObjectProps(object, config, baseDirectory);

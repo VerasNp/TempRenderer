@@ -1,0 +1,1011 @@
+{
+  "name": "Santuário da Clareira",
+  "scene": {
+    "world": {"background": {"color": {"r": 23, "g": 53, "b": 52}}},
+    "camera": {
+      "name": "entrada_da_clareira",
+      "eye": {"x": 0, "y": 0, "z": 0},
+      "focal_length": 1.87
+    },
+    "lights": [
+      {
+        "name": "ambiente_entre_as_arvores",
+        "type": "ambient",
+        "intensity": 0.58,
+        "color": {"r": 155, "g": 194, "b": 198}
+      },
+      {
+        "name": "luz_da_clareira",
+        "type": "point",
+        "position": {"x": -1.5, "y": 4.6, "z": -8.45},
+        "intensity": 0.94,
+        "color": {"r": 255, "g": 228, "b": 170}
+      }
+    ],
+    "objects": [
+      {
+        "name": "ilha_da_clareira",
+        "type": "cylinder",
+        "base_center": {"x": 0, "y": -2.48, "z": -10},
+        "top_center": {"x": 0, "y": -2.25, "z": -10},
+        "base_radius": 8.0,
+        "material": {
+          "kd": {"r": 96, "g": 125, "b": 46},
+          "ka": {"r": 40, "g": 78, "b": 47},
+          "ks": {"r": 0, "g": 0, "b": 0},
+          "alpha": 8
+        }
+      },
+      {
+        "name": "degrau_inferior_do_pedestal",
+        "type": "cylinder",
+        "base_center": {"x": 0.85, "y": -2.25, "z": -10.55},
+        "top_center": {"x": 0.85, "y": -2.01, "z": -10.55},
+        "base_radius": 1.43,
+        "material": {
+          "kd": {"r": 98, "g": 112, "b": 103},
+          "ka": {"r": 44, "g": 69, "b": 64},
+          "ks": {"r": 0, "g": 0, "b": 0},
+          "alpha": 8
+        }
+      },
+      {
+        "name": "degrau_superior_do_pedestal",
+        "type": "cylinder",
+        "base_center": {"x": 0.85, "y": -2.01, "z": -10.55},
+        "top_center": {"x": 0.85, "y": -1.8, "z": -10.55},
+        "base_radius": 1.12,
+        "material": {
+          "kd": {"r": 180, "g": 174, "b": 136},
+          "ka": {"r": 78, "g": 87, "b": 66},
+          "ks": {"r": 0, "g": 0, "b": 0},
+          "alpha": 8
+        }
+      },
+      {
+        "name": "bloco_da_reliquia",
+        "type": "cylinder",
+        "base_center": {"x": 0.85, "y": -1.8, "z": -10.55},
+        "top_center": {"x": 0.85, "y": -1.36, "z": -10.55},
+        "base_radius": 0.63,
+        "material": {
+          "kd": {"r": 180, "g": 174, "b": 136},
+          "ka": {"r": 78, "g": 87, "b": 66},
+          "ks": {"r": 0, "g": 0, "b": 0},
+          "alpha": 8
+        }
+      },
+      {
+        "name": "lâmina_provisoria",
+        "type": "cylinder",
+        "base_center": {"x": 0.85, "y": -1.38, "z": -10.55},
+        "top_center": {"x": 0.85, "y": 0.19, "z": -10.55},
+        "base_radius": 0.135,
+        "material": {
+          "kd": {"r": 202, "g": 223, "b": 224},
+          "ka": {"r": 110, "g": 143, "b": 144},
+          "ks": {"r": 108, "g": 136, "b": 149},
+          "alpha": 36
+        }
+      },
+      {
+        "name": "guarda_da_espada",
+        "type": "cylinder",
+        "base_center": {"x": 0.46, "y": 0.21, "z": -10.55},
+        "top_center": {"x": 1.24, "y": 0.21, "z": -10.55},
+        "base_radius": 0.087,
+        "material": {
+          "kd": {"r": 221, "g": 173, "b": 63},
+          "ka": {"r": 100, "g": 70, "b": 37},
+          "ks": {"r": 0, "g": 0, "b": 0},
+          "alpha": 8
+        }
+      },
+      {
+        "name": "ponta_esquerda_da_guarda",
+        "type": "cone",
+        "base_center": {"x": 0.48, "y": 0.21, "z": -10.55},
+        "vertex": {"x": 0.28, "y": 0.35, "z": -10.55},
+        "base_radius": 0.1,
+        "material": {
+          "kd": {"r": 221, "g": 173, "b": 63},
+          "ka": {"r": 100, "g": 70, "b": 37},
+          "ks": {"r": 0, "g": 0, "b": 0},
+          "alpha": 8
+        }
+      },
+      {
+        "name": "ponta_direita_da_guarda",
+        "type": "cone",
+        "base_center": {"x": 1.22, "y": 0.21, "z": -10.55},
+        "vertex": {"x": 1.42, "y": 0.35, "z": -10.55},
+        "base_radius": 0.1,
+        "material": {
+          "kd": {"r": 221, "g": 173, "b": 63},
+          "ka": {"r": 100, "g": 70, "b": 37},
+          "ks": {"r": 0, "g": 0, "b": 0},
+          "alpha": 8
+        }
+      },
+      {
+        "name": "punho",
+        "type": "cylinder",
+        "base_center": {"x": 0.85, "y": 0.23, "z": -10.55},
+        "top_center": {"x": 0.85, "y": 0.61, "z": -10.55},
+        "base_radius": 0.075,
+        "material": {
+          "kd": {"r": 52, "g": 88, "b": 68},
+          "ka": {"r": 28, "g": 53, "b": 43},
+          "ks": {"r": 8, "g": 8, "b": 8},
+          "alpha": 8
+        }
+      },
+      {
+        "name": "pomo_de_ceramica",
+        "type": "sphere",
+        "center": {"x": 0.85, "y": 0.66, "z": -10.55},
+        "radius": 0.117,
+        "material": {
+          "kd": {"r": 46, "g": 172, "b": 149},
+          "ka": {"r": 24, "g": 103, "b": 87},
+          "ks": {"r": 70, "g": 70, "b": 70},
+          "alpha": 32
+        }
+      },
+      {
+        "name": "pedra_da_trilha_1",
+        "type": "cylinder",
+        "base_center": {"x": -0.43, "y": -2.25, "z": -4.55},
+        "top_center": {"x": -0.395, "y": -2.12, "z": -4.5649999999999995},
+        "base_radius": 0.74,
+        "material": {
+          "kd": {"r": 132, "g": 128, "b": 102},
+          "ka": {"r": 66, "g": 71, "b": 57},
+          "ks": {"r": 0, "g": 0, "b": 0},
+          "alpha": 8
+        }
+      },
+      {
+        "name": "pedra_da_trilha_2",
+        "type": "cylinder",
+        "base_center": {"x": -0.9, "y": -2.25, "z": -5.55},
+        "top_center": {"x": -0.865, "y": -2.12, "z": -5.5649999999999995},
+        "base_radius": 0.62,
+        "material": {
+          "kd": {"r": 132, "g": 128, "b": 102},
+          "ka": {"r": 66, "g": 71, "b": 57},
+          "ks": {"r": 0, "g": 0, "b": 0},
+          "alpha": 8
+        }
+      },
+      {
+        "name": "pedra_da_trilha_3",
+        "type": "cylinder",
+        "base_center": {"x": -0.8, "y": -2.25, "z": -6.52},
+        "top_center": {"x": -0.765, "y": -2.12, "z": -6.534999999999999},
+        "base_radius": 0.59,
+        "material": {
+          "kd": {"r": 132, "g": 128, "b": 102},
+          "ka": {"r": 66, "g": 71, "b": 57},
+          "ks": {"r": 0, "g": 0, "b": 0},
+          "alpha": 8
+        }
+      },
+      {
+        "name": "pedra_da_trilha_4",
+        "type": "cylinder",
+        "base_center": {"x": -0.29, "y": -2.25, "z": -7.36},
+        "top_center": {"x": -0.255, "y": -2.12, "z": -7.375},
+        "base_radius": 0.56,
+        "material": {
+          "kd": {"r": 132, "g": 128, "b": 102},
+          "ka": {"r": 66, "g": 71, "b": 57},
+          "ks": {"r": 0, "g": 0, "b": 0},
+          "alpha": 8
+        }
+      },
+      {
+        "name": "pedra_da_trilha_5",
+        "type": "cylinder",
+        "base_center": {"x": 0.27, "y": -2.25, "z": -8.19},
+        "top_center": {"x": 0.30500000000000005, "y": -2.12, "z": -8.205},
+        "base_radius": 0.51,
+        "material": {
+          "kd": {"r": 132, "g": 128, "b": 102},
+          "ka": {"r": 66, "g": 71, "b": 57},
+          "ks": {"r": 0, "g": 0, "b": 0},
+          "alpha": 8
+        }
+      },
+      {
+        "name": "pedra_da_trilha_6",
+        "type": "cylinder",
+        "base_center": {"x": 0.61, "y": -2.25, "z": -8.92},
+        "top_center": {"x": 0.645, "y": -2.12, "z": -8.935},
+        "base_radius": 0.53,
+        "material": {
+          "kd": {"r": 132, "g": 128, "b": 102},
+          "ka": {"r": 66, "g": 71, "b": 57},
+          "ks": {"r": 0, "g": 0, "b": 0},
+          "alpha": 8
+        }
+      },
+      {
+        "name": "tronco_1",
+        "type": "cylinder",
+        "base_center": {"x": -5.1, "y": -2.34, "z": -6.2},
+        "top_center": {"x": -4.35, "y": 3.3499999999999996, "z": -6.2},
+        "base_radius": 0.79,
+        "material": {
+          "kd": {"r": 134, "g": 87, "b": 54},
+          "ka": {"r": 69, "g": 50, "b": 38},
+          "ks": {"r": 0, "g": 0, "b": 0},
+          "alpha": 8
+        }
+      },
+      {
+        "name": "copa_1_1",
+        "type": "cone",
+        "base_center": {"x": -4.35, "y": 1.8799999999999997, "z": -6.2},
+        "vertex": {"x": -3.9749999999999996, "y": 4.279999999999999, "z": -6.42},
+        "base_radius": 2.1,
+        "material": {
+          "kd": {"r": 56, "g": 99, "b": 40},
+          "ka": {"r": 30, "g": 69, "b": 47},
+          "ks": {"r": 0, "g": 0, "b": 0},
+          "alpha": 8
+        }
+      },
+      {
+        "name": "copa_1_2",
+        "type": "cone",
+        "base_center": {"x": -4.35, "y": 2.6999999999999997, "z": -6.2},
+        "vertex": {"x": -3.9749999999999996, "y": 4.699999999999999, "z": -6.42},
+        "base_radius": 1.6,
+        "material": {
+          "kd": {"r": 56, "g": 99, "b": 40},
+          "ka": {"r": 30, "g": 69, "b": 47},
+          "ks": {"r": 0, "g": 0, "b": 0},
+          "alpha": 8
+        }
+      },
+      {
+        "name": "tronco_2",
+        "type": "cylinder",
+        "base_center": {"x": 5.65, "y": -2.34, "z": -7.4},
+        "top_center": {"x": 4.8500000000000005, "y": 4.35, "z": -7.4},
+        "base_radius": 0.86,
+        "material": {
+          "kd": {"r": 100, "g": 63, "b": 40},
+          "ka": {"r": 52, "g": 43, "b": 34},
+          "ks": {"r": 0, "g": 0, "b": 0},
+          "alpha": 8
+        }
+      },
+      {
+        "name": "copa_2_1",
+        "type": "cone",
+        "base_center": {"x": 4.8500000000000005, "y": 2.88, "z": -7.4},
+        "vertex": {"x": 4.45, "y": 5.279999999999999, "z": -7.62},
+        "base_radius": 2.1,
+        "material": {
+          "kd": {"r": 33, "g": 67, "b": 38},
+          "ka": {"r": 24, "g": 58, "b": 44},
+          "ks": {"r": 0, "g": 0, "b": 0},
+          "alpha": 8
+        }
+      },
+      {
+        "name": "copa_2_2",
+        "type": "cone",
+        "base_center": {"x": 4.8500000000000005, "y": 3.6999999999999997, "z": -7.4},
+        "vertex": {"x": 4.45, "y": 5.699999999999999, "z": -7.62},
+        "base_radius": 1.6,
+        "material": {
+          "kd": {"r": 33, "g": 67, "b": 38},
+          "ka": {"r": 24, "g": 58, "b": 44},
+          "ks": {"r": 0, "g": 0, "b": 0},
+          "alpha": 8
+        }
+      },
+      {
+        "name": "tronco_3",
+        "type": "cylinder",
+        "base_center": {"x": -3.9, "y": -2.34, "z": -10.4},
+        "top_center": {"x": -3.66, "y": 4.05, "z": -10.4},
+        "base_radius": 0.56,
+        "material": {
+          "kd": {"r": 100, "g": 63, "b": 40},
+          "ka": {"r": 52, "g": 43, "b": 34},
+          "ks": {"r": 0, "g": 0, "b": 0},
+          "alpha": 8
+        }
+      },
+      {
+        "name": "copa_3_1",
+        "type": "cone",
+        "base_center": {"x": -3.66, "y": 2.58, "z": -10.4},
+        "vertex": {"x": -3.54, "y": 4.98, "z": -10.620000000000001},
+        "base_radius": 2.1,
+        "material": {
+          "kd": {"r": 33, "g": 67, "b": 38},
+          "ka": {"r": 24, "g": 58, "b": 44},
+          "ks": {"r": 0, "g": 0, "b": 0},
+          "alpha": 8
+        }
+      },
+      {
+        "name": "copa_3_2",
+        "type": "cone",
+        "base_center": {"x": -3.66, "y": 3.4, "z": -10.4},
+        "vertex": {"x": -3.54, "y": 5.4, "z": -10.620000000000001},
+        "base_radius": 1.6,
+        "material": {
+          "kd": {"r": 33, "g": 67, "b": 38},
+          "ka": {"r": 24, "g": 58, "b": 44},
+          "ks": {"r": 0, "g": 0, "b": 0},
+          "alpha": 8
+        }
+      },
+      {
+        "name": "tronco_4",
+        "type": "cylinder",
+        "base_center": {"x": 4.45, "y": -2.34, "z": -11.75},
+        "top_center": {"x": 4.13, "y": 4.35, "z": -11.75},
+        "base_radius": 0.64,
+        "material": {
+          "kd": {"r": 134, "g": 87, "b": 54},
+          "ka": {"r": 69, "g": 50, "b": 38},
+          "ks": {"r": 0, "g": 0, "b": 0},
+          "alpha": 8
+        }
+      },
+      {
+        "name": "copa_4_1",
+        "type": "cone",
+        "base_center": {"x": 4.13, "y": 2.88, "z": -11.75},
+        "vertex": {"x": 3.97, "y": 5.279999999999999, "z": -11.97},
+        "base_radius": 2.1,
+        "material": {
+          "kd": {"r": 56, "g": 99, "b": 40},
+          "ka": {"r": 30, "g": 69, "b": 47},
+          "ks": {"r": 0, "g": 0, "b": 0},
+          "alpha": 8
+        }
+      },
+      {
+        "name": "copa_4_2",
+        "type": "cone",
+        "base_center": {"x": 4.13, "y": 3.6999999999999997, "z": -11.75},
+        "vertex": {"x": 3.97, "y": 5.699999999999999, "z": -11.97},
+        "base_radius": 1.6,
+        "material": {
+          "kd": {"r": 56, "g": 99, "b": 40},
+          "ka": {"r": 30, "g": 69, "b": 47},
+          "ks": {"r": 0, "g": 0, "b": 0},
+          "alpha": 8
+        }
+      },
+      {
+        "name": "tronco_5",
+        "type": "cylinder",
+        "base_center": {"x": -2.65, "y": -2.34, "z": -14.45},
+        "top_center": {"x": -2.88, "y": 4.4, "z": -14.45},
+        "base_radius": 0.59,
+        "material": {
+          "kd": {"r": 100, "g": 63, "b": 40},
+          "ka": {"r": 52, "g": 43, "b": 34},
+          "ks": {"r": 0, "g": 0, "b": 0},
+          "alpha": 8
+        }
+      },
+      {
+        "name": "copa_5_1",
+        "type": "cone",
+        "base_center": {"x": -2.88, "y": 2.9300000000000006, "z": -14.45},
+        "vertex": {"x": -2.995, "y": 5.33, "z": -14.67},
+        "base_radius": 2.1,
+        "material": {
+          "kd": {"r": 33, "g": 67, "b": 38},
+          "ka": {"r": 24, "g": 58, "b": 44},
+          "ks": {"r": 0, "g": 0, "b": 0},
+          "alpha": 8
+        }
+      },
+      {
+        "name": "copa_5_2",
+        "type": "cone",
+        "base_center": {"x": -2.88, "y": 3.7500000000000004, "z": -14.45},
+        "vertex": {"x": -2.995, "y": 5.75, "z": -14.67},
+        "base_radius": 1.6,
+        "material": {
+          "kd": {"r": 33, "g": 67, "b": 38},
+          "ka": {"r": 24, "g": 58, "b": 44},
+          "ks": {"r": 0, "g": 0, "b": 0},
+          "alpha": 8
+        }
+      },
+      {
+        "name": "tronco_6",
+        "type": "cylinder",
+        "base_center": {"x": 0.26, "y": -2.34, "z": -16.3},
+        "top_center": {"x": 0.56, "y": 4.05, "z": -16.3},
+        "base_radius": 0.51,
+        "material": {
+          "kd": {"r": 100, "g": 63, "b": 40},
+          "ka": {"r": 52, "g": 43, "b": 34},
+          "ks": {"r": 0, "g": 0, "b": 0},
+          "alpha": 8
+        }
+      },
+      {
+        "name": "copa_6_1",
+        "type": "cone",
+        "base_center": {"x": 0.56, "y": 2.58, "z": -16.3},
+        "vertex": {"x": 0.71, "y": 4.98, "z": -16.52},
+        "base_radius": 2.1,
+        "material": {
+          "kd": {"r": 33, "g": 67, "b": 38},
+          "ka": {"r": 24, "g": 58, "b": 44},
+          "ks": {"r": 0, "g": 0, "b": 0},
+          "alpha": 8
+        }
+      },
+      {
+        "name": "copa_6_2",
+        "type": "cone",
+        "base_center": {"x": 0.56, "y": 3.4, "z": -16.3},
+        "vertex": {"x": 0.71, "y": 5.4, "z": -16.52},
+        "base_radius": 1.6,
+        "material": {
+          "kd": {"r": 33, "g": 67, "b": 38},
+          "ka": {"r": 24, "g": 58, "b": 44},
+          "ks": {"r": 0, "g": 0, "b": 0},
+          "alpha": 8
+        }
+      },
+      {
+        "name": "tronco_7",
+        "type": "cylinder",
+        "base_center": {"x": 2.84, "y": -2.34, "z": -15.4},
+        "top_center": {"x": 3.12, "y": 4.6, "z": -15.4},
+        "base_radius": 0.62,
+        "material": {
+          "kd": {"r": 100, "g": 63, "b": 40},
+          "ka": {"r": 52, "g": 43, "b": 34},
+          "ks": {"r": 0, "g": 0, "b": 0},
+          "alpha": 8
+        }
+      },
+      {
+        "name": "copa_7_1",
+        "type": "cone",
+        "base_center": {"x": 3.12, "y": 3.13, "z": -15.4},
+        "vertex": {"x": 3.26, "y": 5.529999999999999, "z": -15.620000000000001},
+        "base_radius": 2.1,
+        "material": {
+          "kd": {"r": 56, "g": 99, "b": 40},
+          "ka": {"r": 30, "g": 69, "b": 47},
+          "ks": {"r": 0, "g": 0, "b": 0},
+          "alpha": 8
+        }
+      },
+      {
+        "name": "copa_7_2",
+        "type": "cone",
+        "base_center": {"x": 3.12, "y": 3.9499999999999997, "z": -15.4},
+        "vertex": {"x": 3.26, "y": 5.949999999999999, "z": -15.620000000000001},
+        "base_radius": 1.6,
+        "material": {
+          "kd": {"r": 56, "g": 99, "b": 40},
+          "ka": {"r": 30, "g": 69, "b": 47},
+          "ks": {"r": 0, "g": 0, "b": 0},
+          "alpha": 8
+        }
+      },
+      {
+        "name": "tronco_8",
+        "type": "cylinder",
+        "base_center": {"x": -6.45, "y": -2.34, "z": -13.55},
+        "top_center": {"x": -6.19, "y": 4.75, "z": -13.55},
+        "base_radius": 0.6,
+        "material": {
+          "kd": {"r": 134, "g": 87, "b": 54},
+          "ka": {"r": 69, "g": 50, "b": 38},
+          "ks": {"r": 0, "g": 0, "b": 0},
+          "alpha": 8
+        }
+      },
+      {
+        "name": "copa_8_1",
+        "type": "cone",
+        "base_center": {"x": -6.19, "y": 3.2800000000000002, "z": -13.55},
+        "vertex": {"x": -6.0600000000000005, "y": 5.68, "z": -13.770000000000001},
+        "base_radius": 2.1,
+        "material": {
+          "kd": {"r": 33, "g": 67, "b": 38},
+          "ka": {"r": 24, "g": 58, "b": 44},
+          "ks": {"r": 0, "g": 0, "b": 0},
+          "alpha": 8
+        }
+      },
+      {
+        "name": "copa_8_2",
+        "type": "cone",
+        "base_center": {"x": -6.19, "y": 4.1000000000000005, "z": -13.55},
+        "vertex": {"x": -6.0600000000000005, "y": 6.1000000000000005, "z": -13.770000000000001},
+        "base_radius": 1.6,
+        "material": {
+          "kd": {"r": 33, "g": 67, "b": 38},
+          "ka": {"r": 24, "g": 58, "b": 44},
+          "ks": {"r": 0, "g": 0, "b": 0},
+          "alpha": 8
+        }
+      },
+      {
+        "name": "tronco_9",
+        "type": "cylinder",
+        "base_center": {"x": 6.18, "y": -2.34, "z": -13.36},
+        "top_center": {"x": 6.0, "y": 5.0, "z": -13.36},
+        "base_radius": 0.58,
+        "material": {
+          "kd": {"r": 100, "g": 63, "b": 40},
+          "ka": {"r": 52, "g": 43, "b": 34},
+          "ks": {"r": 0, "g": 0, "b": 0},
+          "alpha": 8
+        }
+      },
+      {
+        "name": "copa_9_1",
+        "type": "cone",
+        "base_center": {"x": 6.0, "y": 3.5300000000000002, "z": -13.36},
+        "vertex": {"x": 5.91, "y": 5.93, "z": -13.58},
+        "base_radius": 2.1,
+        "material": {
+          "kd": {"r": 33, "g": 67, "b": 38},
+          "ka": {"r": 24, "g": 58, "b": 44},
+          "ks": {"r": 0, "g": 0, "b": 0},
+          "alpha": 8
+        }
+      },
+      {
+        "name": "copa_9_2",
+        "type": "cone",
+        "base_center": {"x": 6.0, "y": 4.3500000000000005, "z": -13.36},
+        "vertex": {"x": 5.91, "y": 6.3500000000000005, "z": -13.58},
+        "base_radius": 1.6,
+        "material": {
+          "kd": {"r": 33, "g": 67, "b": 38},
+          "ka": {"r": 24, "g": 58, "b": 44},
+          "ks": {"r": 0, "g": 0, "b": 0},
+          "alpha": 8
+        }
+      },
+      {
+        "name": "galho_da_arvore_esquerda",
+        "type": "cylinder",
+        "base_center": {"x": -4.56, "y": 1.52, "z": -6.2},
+        "top_center": {"x": -2.46, "y": 3.19, "z": -7.62},
+        "base_radius": 0.26,
+        "material": {
+          "kd": {"r": 134, "g": 87, "b": 54},
+          "ka": {"r": 69, "g": 50, "b": 38},
+          "ks": {"r": 0, "g": 0, "b": 0},
+          "alpha": 8
+        }
+      },
+      {
+        "name": "galho_da_arvore_direita",
+        "type": "cylinder",
+        "base_center": {"x": 5.16, "y": 1.72, "z": -7.4},
+        "top_center": {"x": 3.17, "y": 3.08, "z": -8.2},
+        "base_radius": 0.27,
+        "material": {
+          "kd": {"r": 100, "g": 63, "b": 40},
+          "ka": {"r": 52, "g": 43, "b": 34},
+          "ks": {"r": 0, "g": 0, "b": 0},
+          "alpha": 8
+        }
+      },
+      {
+        "name": "folhagem_suspensa_esquerda",
+        "type": "cone",
+        "base_center": {"x": -2.37, "y": 2.42, "z": -7.62},
+        "vertex": {"x": -2.67, "y": 4.24, "z": -7.85},
+        "base_radius": 1.55,
+        "material": {
+          "kd": {"r": 56, "g": 99, "b": 40},
+          "ka": {"r": 30, "g": 69, "b": 47},
+          "ks": {"r": 0, "g": 0, "b": 0},
+          "alpha": 8
+        }
+      },
+      {
+        "name": "folhagem_suspensa_direita",
+        "type": "cone",
+        "base_center": {"x": 3.1, "y": 2.36, "z": -8.2},
+        "vertex": {"x": 3.39, "y": 4.15, "z": -8.45},
+        "base_radius": 1.55,
+        "material": {
+          "kd": {"r": 33, "g": 67, "b": 38},
+          "ka": {"r": 24, "g": 58, "b": 44},
+          "ks": {"r": 0, "g": 0, "b": 0},
+          "alpha": 8
+        }
+      },
+      {
+        "name": "marco_de_madeira",
+        "type": "cylinder",
+        "base_center": {"x": -2.39, "y": -2.25, "z": -7.62},
+        "top_center": {"x": -2.48, "y": -1.27, "z": -7.62},
+        "base_radius": 0.22,
+        "material": {
+          "kd": {"r": 180, "g": 120, "b": 70},
+          "ka": {"r": 77, "g": 56, "b": 36},
+          "ks": {"r": 10, "g": 10, "b": 10},
+          "alpha": 8
+        }
+      },
+      {
+        "name": "rocha_esquerda",
+        "type": "sphere",
+        "center": {"x": -3.21, "y": -2.31, "z": -8.72},
+        "radius": 0.76,
+        "material": {
+          "kd": {"r": 98, "g": 112, "b": 103},
+          "ka": {"r": 44, "g": 69, "b": 64},
+          "ks": {"r": 0, "g": 0, "b": 0},
+          "alpha": 8
+        }
+      },
+      {
+        "name": "rocha_direita",
+        "type": "sphere",
+        "center": {"x": 3.11, "y": -2.44, "z": -9.84},
+        "radius": 0.93,
+        "material": {
+          "kd": {"r": 98, "g": 112, "b": 103},
+          "ka": {"r": 44, "g": 69, "b": 64},
+          "ks": {"r": 0, "g": 0, "b": 0},
+          "alpha": 8
+        }
+      },
+      {
+        "name": "rocha_ao_fundo",
+        "type": "sphere",
+        "center": {"x": 1.48, "y": -2.32, "z": -13.73},
+        "radius": 0.88,
+        "material": {
+          "kd": {"r": 98, "g": 112, "b": 103},
+          "ka": {"r": 44, "g": 69, "b": 64},
+          "ks": {"r": 0, "g": 0, "b": 0},
+          "alpha": 8
+        }
+      },
+      {
+        "name": "arbusto_1",
+        "type": "sphere",
+        "center": {"x": -3.75, "y": -2.37, "z": -7.6},
+        "radius": 0.61,
+        "material": {
+          "kd": {"r": 56, "g": 99, "b": 40},
+          "ka": {"r": 30, "g": 69, "b": 47},
+          "ks": {"r": 0, "g": 0, "b": 0},
+          "alpha": 8
+        }
+      },
+      {
+        "name": "arbusto_2",
+        "type": "sphere",
+        "center": {"x": 3.72, "y": -2.37, "z": -7.1},
+        "radius": 0.68,
+        "material": {
+          "kd": {"r": 95, "g": 129, "b": 47},
+          "ka": {"r": 43, "g": 80, "b": 47},
+          "ks": {"r": 0, "g": 0, "b": 0},
+          "alpha": 8
+        }
+      },
+      {
+        "name": "arbusto_3",
+        "type": "sphere",
+        "center": {"x": 4.6, "y": -2.37, "z": -9.38},
+        "radius": 0.7,
+        "material": {
+          "kd": {"r": 56, "g": 99, "b": 40},
+          "ka": {"r": 30, "g": 69, "b": 47},
+          "ks": {"r": 0, "g": 0, "b": 0},
+          "alpha": 8
+        }
+      },
+      {
+        "name": "arbusto_4",
+        "type": "sphere",
+        "center": {"x": -4.44, "y": -2.37, "z": -8.32},
+        "radius": 0.76,
+        "material": {
+          "kd": {"r": 95, "g": 129, "b": 47},
+          "ka": {"r": 43, "g": 80, "b": 47},
+          "ks": {"r": 0, "g": 0, "b": 0},
+          "alpha": 8
+        }
+      },
+      {
+        "name": "arbusto_5",
+        "type": "sphere",
+        "center": {"x": -2.98, "y": -2.37, "z": -11.8},
+        "radius": 0.65,
+        "material": {
+          "kd": {"r": 56, "g": 99, "b": 40},
+          "ka": {"r": 30, "g": 69, "b": 47},
+          "ks": {"r": 0, "g": 0, "b": 0},
+          "alpha": 8
+        }
+      },
+      {
+        "name": "arbusto_6",
+        "type": "sphere",
+        "center": {"x": 2.93, "y": -2.37, "z": -12.7},
+        "radius": 0.61,
+        "material": {
+          "kd": {"r": 95, "g": 129, "b": 47},
+          "ka": {"r": 43, "g": 80, "b": 47},
+          "ks": {"r": 0, "g": 0, "b": 0},
+          "alpha": 8
+        }
+      },
+      {
+        "name": "arbusto_7",
+        "type": "sphere",
+        "center": {"x": -1.76, "y": -2.37, "z": -13.08},
+        "radius": 0.53,
+        "material": {
+          "kd": {"r": 56, "g": 99, "b": 40},
+          "ka": {"r": 30, "g": 69, "b": 47},
+          "ks": {"r": 0, "g": 0, "b": 0},
+          "alpha": 8
+        }
+      },
+      {
+        "name": "arbusto_8",
+        "type": "sphere",
+        "center": {"x": 4.4, "y": -2.37, "z": -12.8},
+        "radius": 0.72,
+        "material": {
+          "kd": {"r": 95, "g": 129, "b": 47},
+          "ka": {"r": 43, "g": 80, "b": 47},
+          "ks": {"r": 0, "g": 0, "b": 0},
+          "alpha": 8
+        }
+      },
+      {
+        "name": "arbusto_9",
+        "type": "sphere",
+        "center": {"x": -4.8, "y": -2.37, "z": -12.6},
+        "radius": 0.73,
+        "material": {
+          "kd": {"r": 56, "g": 99, "b": 40},
+          "ka": {"r": 30, "g": 69, "b": 47},
+          "ks": {"r": 0, "g": 0, "b": 0},
+          "alpha": 8
+        }
+      },
+      {
+        "name": "arbusto_10",
+        "type": "sphere",
+        "center": {"x": 0.35, "y": -2.37, "z": -14.25},
+        "radius": 0.63,
+        "material": {
+          "kd": {"r": 95, "g": 129, "b": 47},
+          "ka": {"r": 43, "g": 80, "b": 47},
+          "ks": {"r": 0, "g": 0, "b": 0},
+          "alpha": 8
+        }
+      },
+      {
+        "name": "broto_1",
+        "type": "cone",
+        "base_center": {"x": -2.55, "y": -2.24, "z": -5.58},
+        "vertex": {"x": -2.75, "y": -1.61, "z": -5.48},
+        "base_radius": 0.25,
+        "material": {
+          "kd": {"r": 95, "g": 129, "b": 47},
+          "ka": {"r": 43, "g": 80, "b": 47},
+          "ks": {"r": 0, "g": 0, "b": 0},
+          "alpha": 8
+        }
+      },
+      {
+        "name": "broto_2",
+        "type": "cone",
+        "base_center": {"x": -2.78, "y": -2.24, "z": -5.75},
+        "vertex": {"x": -2.6999999999999997, "y": -1.61, "z": -5.65},
+        "base_radius": 0.25,
+        "material": {
+          "kd": {"r": 95, "g": 129, "b": 47},
+          "ka": {"r": 43, "g": 80, "b": 47},
+          "ks": {"r": 0, "g": 0, "b": 0},
+          "alpha": 8
+        }
+      },
+      {
+        "name": "broto_3",
+        "type": "cone",
+        "base_center": {"x": 2.02, "y": -2.24, "z": -5.61},
+        "vertex": {"x": 2.22, "y": -1.61, "z": -5.53},
+        "base_radius": 0.25,
+        "material": {
+          "kd": {"r": 95, "g": 129, "b": 47},
+          "ka": {"r": 43, "g": 80, "b": 47},
+          "ks": {"r": 0, "g": 0, "b": 0},
+          "alpha": 8
+        }
+      },
+      {
+        "name": "broto_4",
+        "type": "cone",
+        "base_center": {"x": 2.32, "y": -2.24, "z": -5.8},
+        "vertex": {"x": 2.2199999999999998, "y": -1.61, "z": -5.8},
+        "base_radius": 0.25,
+        "material": {
+          "kd": {"r": 95, "g": 129, "b": 47},
+          "ka": {"r": 43, "g": 80, "b": 47},
+          "ks": {"r": 0, "g": 0, "b": 0},
+          "alpha": 8
+        }
+      },
+      {
+        "name": "broto_5",
+        "type": "cone",
+        "base_center": {"x": 2.56, "y": -2.24, "z": -8.42},
+        "vertex": {"x": 2.73, "y": -1.61, "z": -8.42},
+        "base_radius": 0.25,
+        "material": {
+          "kd": {"r": 95, "g": 129, "b": 47},
+          "ka": {"r": 43, "g": 80, "b": 47},
+          "ks": {"r": 0, "g": 0, "b": 0},
+          "alpha": 8
+        }
+      },
+      {
+        "name": "broto_6",
+        "type": "cone",
+        "base_center": {"x": -2.48, "y": -2.24, "z": -9.76},
+        "vertex": {"x": -2.66, "y": -1.61, "z": -9.61},
+        "base_radius": 0.25,
+        "material": {
+          "kd": {"r": 95, "g": 129, "b": 47},
+          "ka": {"r": 43, "g": 80, "b": 47},
+          "ks": {"r": 0, "g": 0, "b": 0},
+          "alpha": 8
+        }
+      },
+      {
+        "name": "broto_7",
+        "type": "cone",
+        "base_center": {"x": 3.16, "y": -2.24, "z": -8.76},
+        "vertex": {"x": 3.3200000000000003, "y": -1.61, "z": -8.54},
+        "base_radius": 0.25,
+        "material": {
+          "kd": {"r": 95, "g": 129, "b": 47},
+          "ka": {"r": 43, "g": 80, "b": 47},
+          "ks": {"r": 0, "g": 0, "b": 0},
+          "alpha": 8
+        }
+      },
+      {
+        "name": "broto_8",
+        "type": "cone",
+        "base_center": {"x": -3.01, "y": -2.24, "z": -9.83},
+        "vertex": {"x": -2.9099999999999997, "y": -1.61, "z": -9.73},
+        "base_radius": 0.25,
+        "material": {
+          "kd": {"r": 95, "g": 129, "b": 47},
+          "ka": {"r": 43, "g": 80, "b": 47},
+          "ks": {"r": 0, "g": 0, "b": 0},
+          "alpha": 8
+        }
+      },
+      {
+        "name": "haste_do_cogumelo_1",
+        "type": "cylinder",
+        "base_center": {"x": -1.86, "y": -2.25, "z": -5.98},
+        "top_center": {"x": -1.86, "y": -2.02, "z": -5.98},
+        "base_radius": 0.053200000000000004,
+        "material": {
+          "kd": {"r": 189, "g": 169, "b": 112},
+          "ka": {"r": 74, "g": 67, "b": 49},
+          "ks": {"r": 0, "g": 0, "b": 0},
+          "alpha": 8
+        }
+      },
+      {
+        "name": "chapéu_do_cogumelo_1",
+        "type": "sphere",
+        "center": {"x": -1.86, "y": -2.02, "z": -5.98},
+        "radius": 0.14,
+        "material": {
+          "kd": {"r": 200, "g": 103, "b": 44},
+          "ka": {"r": 91, "g": 48, "b": 26},
+          "ks": {"r": 70, "g": 70, "b": 70},
+          "alpha": 32
+        }
+      },
+      {
+        "name": "haste_do_cogumelo_2",
+        "type": "cylinder",
+        "base_center": {"x": -1.58, "y": -2.25, "z": -6.12},
+        "top_center": {"x": -1.58, "y": -2.02, "z": -6.12},
+        "base_radius": 0.038000000000000006,
+        "material": {
+          "kd": {"r": 189, "g": 169, "b": 112},
+          "ka": {"r": 74, "g": 67, "b": 49},
+          "ks": {"r": 0, "g": 0, "b": 0},
+          "alpha": 8
+        }
+      },
+      {
+        "name": "chapéu_do_cogumelo_2",
+        "type": "sphere",
+        "center": {"x": -1.58, "y": -2.02, "z": -6.12},
+        "radius": 0.1,
+        "material": {
+          "kd": {"r": 200, "g": 103, "b": 44},
+          "ka": {"r": 91, "g": 48, "b": 26},
+          "ks": {"r": 70, "g": 70, "b": 70},
+          "alpha": 32
+        }
+      },
+      {
+        "name": "haste_do_cogumelo_3",
+        "type": "cylinder",
+        "base_center": {"x": 2.15, "y": -2.25, "z": -8.35},
+        "top_center": {"x": 2.15, "y": -2.02, "z": -8.35},
+        "base_radius": 0.0494,
+        "material": {
+          "kd": {"r": 189, "g": 169, "b": 112},
+          "ka": {"r": 74, "g": 67, "b": 49},
+          "ks": {"r": 0, "g": 0, "b": 0},
+          "alpha": 8
+        }
+      },
+      {
+        "name": "chapéu_do_cogumelo_3",
+        "type": "sphere",
+        "center": {"x": 2.15, "y": -2.02, "z": -8.35},
+        "radius": 0.13,
+        "material": {
+          "kd": {"r": 200, "g": 103, "b": 44},
+          "ka": {"r": 91, "g": 48, "b": 26},
+          "ks": {"r": 70, "g": 70, "b": 70},
+          "alpha": 32
+        }
+      },
+      {
+        "name": "haste_do_cogumelo_4",
+        "type": "cylinder",
+        "base_center": {"x": 2.39, "y": -2.25, "z": -8.42},
+        "top_center": {"x": 2.39, "y": -2.02, "z": -8.42},
+        "base_radius": 0.038000000000000006,
+        "material": {
+          "kd": {"r": 189, "g": 169, "b": 112},
+          "ka": {"r": 74, "g": 67, "b": 49},
+          "ks": {"r": 0, "g": 0, "b": 0},
+          "alpha": 8
+        }
+      },
+      {
+        "name": "chapéu_do_cogumelo_4",
+        "type": "sphere",
+        "center": {"x": 2.39, "y": -2.02, "z": -8.42},
+        "radius": 0.1,
+        "material": {
+          "kd": {"r": 200, "g": 103, "b": 44},
+          "ka": {"r": 91, "g": 48, "b": 26},
+          "ks": {"r": 70, "g": 70, "b": 70},
+          "alpha": 32
+        }
+      }
+    ]
+  }
+}

@@ -55,8 +55,9 @@ Scene SceneComposer::compose(const core::config::SceneConfig &sceneConfig,
         lightConfig.color, lightConfig.intensity, lightConfig.width,
         lightConfig.height));
   }
-  for (auto objectConfig : sceneConfig.objects) {
-    scene.addObject(buildObject(objectConfig));
+  for (const auto &objectConfig : sceneConfig.objects) {
+    scene.addObject(buildObject(objectConfig), objectConfig.name,
+                    objectConfig.type);
   }
   LC_LOG_VERBOSE(core::logging::LogLevel::INFO, "Scene composed successfully");
   return scene;

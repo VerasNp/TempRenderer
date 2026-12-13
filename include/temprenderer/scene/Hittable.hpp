@@ -2,6 +2,9 @@
 #include "core/math/Materials.hpp"
 #include "temprenderer/core/math/Ray.hpp"
 
+#include <cstddef>
+#include <optional>
+
 namespace temprenderer::scene {
 
 struct SurfaceInteraction {
@@ -9,6 +12,7 @@ struct SurfaceInteraction {
   kwp::Vec3 normal;
   core::math::TextureContext textureContext;
   core::math::Material material;
+  std::optional<std::size_t> objectIndex;
 };
 
 /**

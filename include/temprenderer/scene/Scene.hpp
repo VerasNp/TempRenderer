@@ -1,17 +1,28 @@
 #pragma once
 #include "Hittable.hpp"
+#include "core/config/ObjectConfig.hpp"
 #include "renderer/Camera.hpp"
 #include "renderer/Light.hpp"
 
 #include <algorithm>
+#include <limits>
 #include <memory>
+#include <string>
+#include <utility>
 #include <vector>
 
 namespace temprenderer::scene {
 class Scene : public Hittable {
 public:
-  void addObject(std::shared_ptr<Hittable> object) {
-    this->objects_.push_back(std::shared_ptr(object));
+  struct ObjectInfo {
+    std::string name;
+    core::config::ObjectType type = core::config::ObjectType::UNKNOWN;
+  };
+
+  void
+  addObject(std::shared_ptr<Hittable> object, std::string name = {},
+            core::config::ObjectType type = core::config::ObjectType::UNKNOWN) {
+    objects_.push_back({std::move(object), {std::move(name), type}});
   }
 
   [[nodiscard]] bool
@@ -21,17 +32,24 @@ public:
     kwp::Scalar closestSoFar = std::numeric_limits<kwp::Scalar>::max();
     SurfaceInteraction tempIsect{};
 
-    for (const auto &obj : objects_) {
-      if (obj->intersect(ray, &tempIsect)) {
+    for (std::size_t i = 0; i < objects_.size(); ++i) {
+      if (objects_[i].geometry->intersect(ray, &tempIsect)) {
         kwp::Scalar dist = (tempIsect.point - ray.getOrigin()).length();
         if (dist < closestSoFar) {
           closestSoFar = dist;
           *isec = tempIsect;
+          isec->objectIndex = i;
           hitAnything = true;
         }
       }
     }
     return hitAnything;
+  }
+
+  [[nodiscard]] const ObjectInfo *
+  pick(const core::math::Ray &ray) const noexcept {
+    SurfaceInteraction hit{};
+    return intersect(ray, &hit) ? &objects_[*hit.objectIndex].info : nullptr;
   }
 
   void addLight(const std::shared_ptr<renderer::Light> &light) {
@@ -70,7 +88,11 @@ public:
 private:
   std::shared_ptr<renderer::Camera> camera_;
   std::vector<std::shared_ptr<renderer::Light>> light_;
-  std::vector<std::shared_ptr<Hittable>> objects_;
+  struct Object {
+    std::shared_ptr<Hittable> geometry;
+    ObjectInfo info;
+  };
+  std::vector<Object> objects_;
   core::math::ColorF backgroundColor_;
 };
 } // namespace temprenderer::scene
