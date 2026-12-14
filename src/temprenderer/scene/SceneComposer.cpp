@@ -5,6 +5,7 @@
 #include "renderer/Light.hpp"
 #include "renderer/Plane.hpp"
 #include "renderer/Sphere.hpp"
+#include <cmath>
 
 namespace temprenderer::scene {
 
@@ -53,13 +54,21 @@ Scene SceneComposer::compose(const core::config::SceneConfig &sceneConfig,
              core::config::CameraProjection::OBLIQUE) {
     projection = renderer::ProjectionType::OBLIQUE;
   }
+  float focalLength = sceneConfig.camera.focalLength;
+  if (sceneConfig.camera.fovConfigured) {
+    const float radians =
+        sceneConfig.camera.fov * 3.14159265358979323846F / 180.0F;
+    focalLength =
+        renderConfig.viewportHeight / (2.0F * std::tan(radians / 2.0F));
+  }
   scene.addCamera(std::make_shared<renderer::Camera>(
-      sceneConfig.camera.name, sceneConfig.camera.eye,
-      sceneConfig.camera.focalLength, renderConfig.resolutionWidth,
-      renderConfig.resolutionHeight, renderConfig.viewportWidth,
-      renderConfig.viewportHeight, projection, sceneConfig.camera.lookAt,
-      sceneConfig.camera.up, sceneConfig.camera.obliqueHorizontal,
-      sceneConfig.camera.obliqueVertical));
+      sceneConfig.camera.name, sceneConfig.camera.eye, focalLength,
+      renderConfig.resolutionWidth, renderConfig.resolutionHeight,
+      renderConfig.viewportWidth, renderConfig.viewportHeight, projection,
+      sceneConfig.camera.lookAt, sceneConfig.camera.up,
+      sceneConfig.camera.obliqueHorizontal,
+      sceneConfig.camera.obliqueVertical, sceneConfig.camera.nearPlane,
+      sceneConfig.camera.farPlane, sceneConfig.camera.roll));
   for (const auto &lightConfig : sceneConfig.lights) {
     scene.addLight(std::make_shared<renderer::Light>(
         lightConfig.name, lightConfig.type, lightConfig.position,

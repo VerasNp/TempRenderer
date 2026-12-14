@@ -1,0 +1,85 @@
+{
+  "name": "simple_scene",
+  "scene": {
+    "world": {
+      "background": {
+        "color": { "r": 24, "g": 31, "b": 43 }
+      }
+    },
+    "camera": {
+      "name": "main_camera",
+      "eye": { "x": 0.0, "y": 0.0, "z": 0.0 },
+      "look_at": { "x": 0.0, "y": 0.0, "z": -5.0 },
+      "up": { "x": 0.0, "y": 1.0, "z": 0.0 },
+      "focal_length": 1.0
+    },
+    "lights": [
+      {
+        "name": "key_light",
+        "type": "area",
+        "position": { "x": -2.5, "y": 3.5, "z": -2.5 },
+        "intensity": 1.0,
+        "width": 3.0,
+        "height": 2.5,
+        "color": { "r": 255, "g": 238, "b": 214 }
+      },
+      {
+        "name": "ambient_fill",
+        "type": "ambient",
+        "position": { "x": 0.0, "y": 0.0, "z": 0.0 },
+        "intensity": 0.45,
+        "color": { "r": 155, "g": 175, "b": 205 }
+      }
+    ],
+    "objects": [
+      {
+        "name": "floor",
+        "type": "plane",
+        "point": { "x": 0.0, "y": -1.25, "z": 0.0 },
+        "normal": { "x": 0.0, "y": 1.0, "z": 0.0 },
+        "material": {
+          "ka": { "r": 34, "g": 39, "b": 49 },
+          "kd": { "r": 94, "g": 104, "b": 119 },
+          "ks": { "r": 24, "g": 27, "b": 34 },
+          "alpha": 12.0
+        }
+      },
+      {
+        "name": "pedestal",
+        "type": "cylinder",
+        "base_center": { "x": 0.0, "y": -1.25, "z": -5.0 },
+        "base_radius": 0.72,
+        "top_center": { "x": 0.0, "y": -0.25, "z": -5.0 },
+        "material": {
+          "ka": { "r": 28, "g": 45, "b": 54 },
+          "kd": { "r": 52, "g": 145, "b": 158 },
+          "ks": { "r": 150, "g": 190, "b": 190 },
+          "alpha": 36.0
+        }
+      },
+      {
+        "name": "coral_sphere",
+        "type": "sphere",
+        "center": { "x": 0.0, "y": 0.4, "z": -5.0 },
+        "radius": 0.65,
+        "material": {
+          "ka": { "r": 54, "g": 25, "b": 21 },
+          "kd": { "r": 222, "g": 91, "b": 67 },
+          "ks": { "r": 255, "g": 220, "b": 194 },
+          "alpha": 48.0
+        }
+      }
+    ],
+    "projection": {
+      "type": "perspective",
+      "fov": 50.0,
+      "near": 0.1,
+      "far": 100.0
+    },
+    "orientation": {
+      "azimuth": 0.0,
+      "elevation": 0.0,
+      "roll": 0.0
+    }
+  }
+}

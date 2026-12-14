@@ -19,7 +19,9 @@ public:
          ProjectionType projection = ProjectionType::PERSPECTIVE,
          const kwp::Point3 &lookAt = kwp::Point3{0, 0, -1},
          const kwp::Vec3 &up = kwp::Vec3{0, 1, 0},
-         float obliqueHorizontal = 0.0F, float obliqueVertical = 0.0F);
+         float obliqueHorizontal = 0.0F, float obliqueVertical = 0.0F,
+         float nearPlane = 0.1F, float farPlane = 1000.0F,
+         float roll = 0.0F);
 
   /**
    * @brief Generates a ray passing through a pixel.
@@ -89,6 +91,13 @@ public:
   void zoomOut(float amount = 1.25F);
 
   /**
+   * @brief Set the camera roll
+   *
+   * @param roll New roll angle
+   */
+  void setRoll(float roll);
+
+  /**
    * @brief Get camera position
    *
    *
@@ -101,6 +110,9 @@ public:
   [[nodiscard]] float getFocalLength() const noexcept {
     return this->focalLength_;
   }
+  [[nodiscard]] float getNearPlane() const noexcept { return this->nearPlane_; }
+  [[nodiscard]] float getFarPlane() const noexcept { return this->farPlane_; }
+  [[nodiscard]] float getRoll() const noexcept { return this->roll_; }
 
 private:
   void rebuildView() noexcept;
@@ -122,6 +134,9 @@ private:
   float resolutionHeight_;
   float obliqueHorizontal_;
   float obliqueVertical_;
+  float nearPlane_;
+  float farPlane_;
+  float roll_;
   ProjectionType projection_;
 };
 } // namespace temprenderer::renderer

@@ -10,7 +10,8 @@ Camera::Camera(std::string name, const kwp::Point3 &eye, float focalLength,
                float viewportWidth, float viewportHeight,
                ProjectionType projection, const kwp::Point3 &lookAt,
                const kwp::Vec3 &up, float obliqueHorizontal,
-               float obliqueVertical)
+               float obliqueVertical, float nearPlane, float farPlane,
+               float roll)
     : name_(std::move(name)), eye_(eye), lookAt_(lookAt), up_(up),
       viewPortPixelDx_(viewportWidth / resolutionWidth),
       viewPortPixelDy_(viewportHeight / resolutionHeight),
@@ -18,7 +19,9 @@ Camera::Camera(std::string name, const kwp::Point3 &eye, float focalLength,
       focalLength_(std::max(focalLength, 0.001F)),
       resolutionWidth_(resolutionWidth), resolutionHeight_(resolutionHeight),
       obliqueHorizontal_(obliqueHorizontal),
-      obliqueVertical_(obliqueVertical), projection_(projection) {
+      obliqueVertical_(obliqueVertical),
+      nearPlane_(std::max(nearPlane, 0.001F)), farPlane_(farPlane),
+      roll_(roll), projection_(projection) {
   rebuildView();
 }
 
@@ -33,6 +36,17 @@ void Camera::rebuildView() noexcept {
     right = kwp::Vec3{1, 0, 0};
   }
   kwp::Vec3 cameraUp = kwp::cross(right, forward).normalize();
+
+  // Apply roll by rotating the right/up camera basis.
+  if (this->roll_ != 0.0F) {
+    const float radians = this->roll_ * 3.14159265358979323846F / 180.0F;
+    const float cosine = std::cos(radians);
+    const float sine = std::sin(radians);
+    const kwp::Vec3 rolledRight = right * cosine + cameraUp * sine;
+    const kwp::Vec3 rolledUp = cameraUp * cosine - right * sine;
+    right = rolledRight.normalize();
+    cameraUp = rolledUp.normalize();
+  }
 
   this->forward_ = forward;
   this->right_ = right;
@@ -70,6 +84,11 @@ void Camera::setOblique(float horizontal, float vertical) {
 
 void Camera::setFocalLength(float focalLength) {
   this->focalLength_ = std::max(focalLength, 0.001F);
+}
+
+void Camera::setRoll(float roll) {
+  this->roll_ = roll;
+  rebuildView();
 }
 
 void Camera::zoomIn(float amount) {
